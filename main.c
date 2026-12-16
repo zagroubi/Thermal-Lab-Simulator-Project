@@ -254,7 +254,6 @@ void find_extremes(const double *results, int count, int *max_index, int *min_in
     *min_index = 0;
 
     for (i = 1; i < count; i++) {
-        /* Sıkı karşılaştırmalar, eşitlik durumunda küçük indeksi korur. */
         if (*(results + i) > *(results + *max_index)) {
             *max_index = i;
         }
@@ -430,7 +429,7 @@ int experiment_5(const char *const *materials, const double *specific_heat,
 
     for (i = 0; i < MATERIAL_COUNT; i++) {
         double delta_length_m = initial_length * (*(alpha + i)) * delta_t;
-        *(results + i) = delta_length_m * 1000.0; /* ΔL değerini mm cinsinden sakla. */
+        *(results + i) = delta_length_m * 1000.0;
     }
 
     for (i = 0; i < MATERIAL_COUNT; i++) {
@@ -463,7 +462,7 @@ int experiment_6(const char *const *materials, const double *specific_heat,
 
     for (i = 0; i < MATERIAL_COUNT; i++) {
         double delta_volume_m3 = initial_volume * 3.0 * (*(alpha + i)) * delta_t;
-        *(results + i) = delta_volume_m3 * 1000000.0; /* ΔV değerini cm³ cinsinden sakla. */
+        *(results + i) = delta_volume_m3 * 1000000.0;
     }
 
     print_results(materials, results, "ΔV", "cm^3");
@@ -698,7 +697,6 @@ int main(void)
                     EXPANSION_COEFF, CONDUCTIVITY, inputs, engineer, registration);
                 break;
             default:
-                /* Normal kullanımda read_menu_choice() bu dala girilmesini engeller. */
                 printf("Geçersiz seçim.\n");
                 break;
         }
