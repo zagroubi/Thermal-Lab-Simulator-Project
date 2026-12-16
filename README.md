@@ -8,7 +8,7 @@ Bu proje, sekiz farklı malzemenin ısıl özelliklerini kullanarak dokuz temel 
 Linux veya Kali Linux üzerinde proje ana klasöründeyken:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -pedantic src/main.c -lm -o isil_deneyler
+gcc -std=c11 -Wall -Wextra -pedantic main.c -lm -o isil_deneyler
 ./isil_deneyler
 ```
 
